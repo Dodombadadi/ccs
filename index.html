@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esercizio 7</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#e6f2ff;  
+    text-align: center;
+    padding:20px;
+}
+
+h1{
+    margin-bottom:20px ;
+    color:#003366;
+}
+
+.container{
+    background: #ffffff;
+    color:#003366;
+    padding: 20px;
+    border-radius: 15px;
+    border: 3px solid #3399ff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+input{
+     width: 30%;
+     padding: 8px;
+     border-radius: 10px;
+     border: 2px solid #3399ff;
+     margin:5px;
+}
+
+.button {
+  background-color: #3399ff;
+  border: 2px solid #003366;
+  color: white;
+  padding: 12px 25px;
+  text-align: center;
+  font-size: 16px;
+  margin: 8px 4px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition-duration: 0.3s;
+}
+
+.button2:hover {
+    background-color:#003366;
+    border:2px solid #3399ff;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Generatore di frasi casuali (1 parte)</h1>
+
+<div class="container">
+   
+<input type="text" id="soggetto" placeholder="Inserisci Soggetto">
+<input type="text" id="verbo" placeholder="Inserisci Verbo">
+
+<button class="button button2" onclick="aggiungi()">Aggiungi alla lista</button>
+   
+<h3>Liste inserite</h3>
+<ul id="listaSoggetti"></ul>
+<ul id="listaVerbi"></ul>
+
+<button class="button button2" onclick="GeneraFrasi()"> Mescola e genera frasi</button>
+
+<div class="frasi" id="output"> </div>
+
+</div>
+
+<script>
+
+let soggetti=[];
+let verbi=[];
+
+function aggiungi(){
+    let soggetto= document.getElementById("soggetto").value;
+    let verbo= document.getElementById("verbo").value;
+    soggetti.push(soggetto);
+    verbi.push(verbo);
+    document.getElementById("listaSoggetti").innerHTML += "<li>Soggetto: " + soggetto + "</li>"
+    document.getElementById("listaVerbi").innerHTML += "<li>Verbo: " + verbo + "</li>"
+}
+
+</script>
+   
+</body>
+</html>
